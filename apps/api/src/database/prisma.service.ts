@@ -15,7 +15,12 @@ export class PrismaService
       throw new Error('DATABASE_URL is required to start the API.');
     }
 
-    super({ adapter: new PrismaPg({ connectionString }) });
+    super({
+      adapter: new PrismaPg({
+        connectionString,
+        options: '-c timezone=Asia/Ho_Chi_Minh',
+      }),
+    });
   }
 
   async onModuleInit() {
